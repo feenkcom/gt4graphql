@@ -257,13 +257,17 @@ GtGQLPaginatorStream >> nextCursorValue [
 { #category : #'private - loading' }
 GtGQLPaginatorStream >> nextInputs [
 	<return: #Dictionary>
-	| anInput aValue |
+	| anInput aValue aKey |
 	anInput := self lastResult query input copy ifNil: [ Dictionary new ].
 	aValue := lastResult isPreparation
 			ifTrue: [ nil ]
 			ifFalse: [ self nextCursorValue ].
+	"The input may be read from JSON (String keys) and the cursor input name be a Symbol: replace the key of the same content"
+	aKey := anInput keys
+			detect: [ :each | each sameContentAs: self cursorInputName ]
+			ifNone: [ self cursorInputName ].
 	^ anInput
-		at: self cursorInputName put: aValue;
+		at: aKey put: aValue;
 		yourself
 ]
 
