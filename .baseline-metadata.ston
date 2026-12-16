@@ -2,7 +2,7 @@
 	"repositories" : {
 		"github://feenkcom/gt4json/src" : "v0.7.425",
 		"github://feenkcom/gt4changes/src" : "v0.7.245",
-		"github://feenkcom/lepiter/src" : "v0.7.516",
+		"github://feenkcom/lepiter/src" : "v0.7.517",
 		"github://feenkcom/gt4magritte/src" : "v0.7.233"
 	}
 }
